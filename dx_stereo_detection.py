@@ -9,7 +9,8 @@ import cv2
 import numpy as np
 
 
-DEFAULT_MODEL = (Path.home() / "nfs/dx-all-suite/dx-agent-dev-showcase"
+BUNDLED_MODEL = Path(__file__).resolve().parent / "models/yolo26n.dxnn"
+DEFAULT_MODEL = BUNDLED_MODEL if BUNDLED_MODEL.is_file() else (Path.home() / "nfs/dx-all-suite/dx-agent-dev-showcase"
                  / "ultralytics-retrain-eval-deepx-export-ppe/yolo26n_deepx_model/yolo26n.dxnn")
 COCO = (
     "person|bicycle|car|motorcycle|airplane|bus|train|truck|boat|traffic light|"
